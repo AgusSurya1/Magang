@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Alumni</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; font-family: 'Segoe UI', sans-serif; }
+        .card { border-radius: 20px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .form-control { border-radius: 10px; padding: 12px; }
+        .btn-primary { border-radius: 10px; background: #667eea; border: none; padding: 12px; font-weight: 600; }
+        .btn-primary:hover { background: #5a67d8; }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="card p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <i class="bi bi-person-badge text-primary" style="font-size: 3rem;"></i>
+                        <h2 class="fw-bold">Pendaftaran Alumni</h2>
+                        <p class="text-muted">Lengkapi data profesional Anda untuk memperluas jaringan</p>
+                    </div>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'success' %}success{% else %}danger{% endif %} alert-dismissible fade show" role="alert">
+                            <i class="bi {% if message.tags == 'success' %}bi-check-circle{% else %}bi-exclamation-triangle{% endif %} me-2"></i>
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Nama Lengkap</label>
+                                <input type="text" name="nama" class="form-control" placeholder="Contoh: Budi Santoso" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email Pribadi</label>
+                                <input type="email" name="email" class="form-control" placeholder="budi@email.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Nomor WhatsApp</label>
+                                <input type="text" name="hp" class="form-control" placeholder="0812xxxx" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Foto Diri</label>
+                                <input type="file" name="foto" class="form-control" accept="image/*" required>
+                            </div>
+                            <hr class="my-4">
+                            <h6 class="fw-bold text-primary">Informasi Karir & Perusahaan</h6>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Perusahaan Saat Ini</label>
+                                <input type="text" name="perusahaan" class="form-control" placeholder="PT. Maju Bersama">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Jabatan</label>
+                                <input type="text" name="jabatan" class="form-control" placeholder="Software Engineer">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Email Perusahaan</label>
+                                <input type="email" name="email_kantor" class="form-control" placeholder="hrd@perusahaan.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Kontak HRD (Telp/WA)</label>
+                                <input type="text" name="hrd" class="form-control" placeholder="0811xxxx">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Testimoni</label>
+                                <textarea name="testimoni" class="form-control" rows="3" placeholder="Bagikan kesan Anda selama kuliah..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="publikasi" id="flexSwitchCheckDefault">
+                                    <label class="form-check-label" for="flexSwitchCheckDefault">Bersedia dipublikasikan di direktori alumni</label>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mt-4 shadow-sm">Kirim Data Alumni</button>
+                    </form>
+                    <div class="text-center mt-4">
+                        <a href="{% url 'admin_dashboard' %}" class="text-decoration-none text-muted small"><i class="bi bi-table me-1"></i> Lihat Direktori Alumni</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

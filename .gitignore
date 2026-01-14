@@ -1,0 +1,15 @@
+# Django
+db.sqlite3
+/media/
+__pycache__/
+*.py[cod]
+.env
+
+# Virtual Environment
+env/
+venv/
+ENV/
+
+# Windows
+Thumbs.db
+desktop.ini
