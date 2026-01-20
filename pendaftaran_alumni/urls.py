@@ -22,12 +22,16 @@ from django.conf.urls.static import static
 
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', views.pendaftaran, name='pendaftaran'),
-    path('dashboard/', views.admin_dashboard, name='admin_dashboard'),
+   path('admin/', admin.site.urls),
+    path('', views.home, name='home'), # Halaman depan/Informasi
+    path('daftar/', views.pendaftaran, name='pendaftaran'), # Form pendaftaran
+    path('dashboard/', views.admin_dashboard, name='admin_dashboard'), # Tabel data admin
+    path('hapus/<int:id>/', views.hapus_alumni, name='hapus_alumni'),
     path('export/excel/', views.export_excel, name='export_excel'),
     path('export/pdf/', views.export_pdf, name='export_pdf'),
     path('hapus/<int:id>/', views.hapus_alumni, name='hapus_alumni'),
+    path('lowongan/', views.semua_lowongan, name='semua_lowongan'),
+    path('informasi/', views.semua_informasi, name='semua_informasi'),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

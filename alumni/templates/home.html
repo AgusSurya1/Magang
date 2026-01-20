@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Alumni & Career Center | Institut Asia Malang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0061ff;
+            --primary-gradient: linear-gradient(135deg, #0061ff 0%, #60efff 100%);
+            --dark: #0f172a;
+            --light-bg: #f8fafc;
+            --card-shadow: 0 20px 40px rgba(0,0,0,0.04);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--light-bg); 
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        /* --- Animated Hero Background --- */
+        .hero-bg-wrapper {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        .bg-shape {
+            position: absolute;
+            filter: blur(80px);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: move 10s infinite alternate;
+        }
+        .shape-1 { width: 400px; height: 400px; background: #0061ff; top: -100px; right: -100px; }
+        .shape-2 { width: 300px; height: 300px; background: #ffd700; bottom: -50px; left: -50px; animation-delay: 2s; }
+        
+        @keyframes move {
+            from { transform: translate(0, 0) rotate(0deg); }
+            to { transform: translate(50px, 50px) rotate(15deg); }
+        }
+
+        .navbar { 
+            background: rgba(255, 255, 255, 0.8); 
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            /* padding: 20px 0; */
+        }
+
+        .hero-section { padding: 38px 0 80px; position: relative; }
+        .hero-tag {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,97,255,0.2);
+        }
+        .hero-title { font-size: clamp(2.8rem, 6vw, 4.2rem); font-weight: 800; color: var(--dark); line-height: 1.1; }
+        .hero-title span { background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .card-custom {
+            border: none;
+            border-radius: 30px;
+            background: #ffffff;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-custom:hover { transform: translateY(-15px) scale(1.02); box-shadow: 0 30px 60px rgba(0,97,255,0.15); }
+        
+        .img-container {
+            border-radius: 25px;
+            margin: 15px;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+
+        .btn-modern {
+            padding: 8px 20px;
+            border-radius: 15px;
+            font-weight: 700;
+            transition: 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary-grad { background: var(--primary-gradient); color: white; box-shadow: 0 15px 30px rgba(0,97,255,0.3); }
+        .btn-primary-grad:hover { transform: translateY(-3px); color: white; }
+
+        .badge-custom { padding: 8px 16px; border-radius: 100px; font-weight: 700; font-size: 0.75rem; }
+        .badge-loker { background: #fee2e2; color: #991b1b; }
+        .badge-berita { background: #e0e7ff; color: #3730a3; }
+
+        footer { background: var(--dark); border-radius: 50px 50px 0 0; padding: 80px 0 40px; color: rgba(255,255,255,0.7); }
+    </style>
+</head>
+<body>
+
+<div class="hero-bg-wrapper">
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+</div>
+
+<nav class="navbar navbar-expand-md fixed-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+            <div class="p-2 bg-primary rounded-3 me-2 shadow-sm"><i class="bi bi-rocket-takeoff-fill text-white"></i></div>
+            <span style="font-weight: 800;" class="text-dark">ASIA<span class="text-primary">CAREER</span></span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="bi bi-list-nested fs-1"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="#">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about-career">Tentang Kami</a></li>
+                <li class="nav-item"><a class="nav-link" href="#lowongan">Lowongan</a></li>
+                <li class="nav-item"><a class="nav-link" href="#berita">Berita</a></li>
+                <li class="nav-item"><a href="{% url 'pendaftaran' %}" class="btn btn-modern btn-primary-grad ms-md-3">Daftar Alumni</a></li>
+                <!-- <li class="nav-item ms-lg-2"><a href="{% url 'admin_dashboard' %}" class="btn btn-modern btn-outline-dark border-2 px-4">ADMIN</a></li> -->
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section text-center mt-5" >
+    <div class="container d-flex justify-content-center align-items-center">
+        <div class="">
+        <div class="hero-tag" id="top" >#ASIA_JUARA_2026</div>
+        <h1 class="hero-title mb-4">Portal Karir Terpadu<br><span>Institut Asia Malang</span></h1>
+        <p class="mx-auto text-muted mb-5" style="max-width: 650px; font-size: 1.1rem; line-height: 1.8;">
+            Menjembatani lulusan hebat Institut Asia Malang dengan ekosistem industri global melalui bimbingan karir dan peluang kerja eksklusif.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="#about-career" class="btn btn-modern btn-primary-grad px-5 py-3">Tentang Asia Career</a>
+            <a href="{% url 'pendaftaran' %}" class="btn btn-modern btn-light border px-5 py-3 shadow-sm">Gabung Sekarang</a>
+        </div>
+    </div>
+    </div>
+</section>
+
+<section class="py-1 bg-white shadow-sm"  style="border-radius: 60px 60px 0 0;">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjBYmgB0tUUTNKuICHY7l3BO0LauG9DVEwIm_YVxEQLEiZXiUM6ZVEfwVn9JWIOyCInAyLZN1seR9b-h1sAJ9Wr1p5HbB_Ha6jyID7wSLX4gf0zCquHZdSJCCLYZVt4INqXcfi6J2ZU4g/s1600/Kampus-Pusat.jpg" 
+                         class="img-fluid rounded-5 shadow-lg border border-5 border-white" 
+                         alt="Gedung Institut Asia Malang" 
+                         style="width: 100%; height: 450px; object-fit: cover;">
+                    <div class="position-absolute bg-primary text-white p-4 rounded-4 shadow-lg d-none d-md-block" style="bottom: -20px; right: -20px; max-width: 250px;">
+                        <h4 class="fw-800 mb-0">Asia Career Center</h4>
+                        <p class="small mb-0">Your Gateway to Professional Success</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h6 class="text-primary fw-800 text-uppercase mb-3" id="about-career" style="letter-spacing: 2px;">About Center</h6>
+                <h2 class="fw-800 display-6 mb-4">Mengenal Asia Career Center</h2>
+                <p class="text-muted mb-4 fs-5" style="text-align: justify;">
+                    <strong>Asia Career Center</strong> merupakan unit pelaksana teknis di Institut Asia Malang yang didedikasikan untuk membantu mahasiswa dan alumni dalam merancang masa depan profesional mereka. Kami berperan sebagai katalisator yang menghubungkan kompetensi lulusan dengan kebutuhan spesifik dunia kerja masa kini.
+                </p>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center p-3 rounded-4 bg-light border-start border-primary border-4">
+                            <i class="bi bi-briefcase-fill text-primary fs-3 me-3"></i>
+                            <h6 class="fw-bold mb-0">Bursa Kerja & Magang</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center p-3 rounded-4 bg-light border-start border-warning border-4">
+                            <i class="bi bi-person-gear text-warning fs-3 me-3"></i>
+                            <h6 class="fw-bold mb-0">Pelatihan Karir</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center p-3 rounded-4 bg-light border-start border-success border-4">
+                            <i class="bi bi-building-check text-success fs-3 me-3"></i>
+                            <h6 class="fw-bold mb-0">Campus Hiring</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center p-3 rounded-4 bg-light border-start border-info border-4">
+                            <i class="bi bi-people-fill text-info fs-3 me-3"></i>
+                            <h6 class="fw-bold mb-0">Tracer Study</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container py-3 mt-5" id="lowongan">
+    <!-- <div class="row mb-5 align-items-end">
+        <div class="col-md-8 text-start">
+            <h6 class="text-danger fw-800 text-uppercase" style="letter-spacing: 2px;">Daily Updates</h6>
+            <h2 class="fw-800 display-6">Lowongan Kerja Terbaru</h2>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <a href="#" class="btn btn-modern btn-outline-danger border-2">Lihat Semua Loker</a>
+        </div>
+    </div> -->
+    <div class="container py-5">
+        <div class="d-flex align-items-end justify-content-between mb-5">
+            <!-- <div>
+                <span class="section-tag">Hiring Now</span>
+                <h2 class="fw-800 display-6" style="font-weight: 800;">Lowongan Kerja Terbaru</h2>
+            </div> -->
+            <div class="d-flex justify-content-between align-items-end mb-5 mt-4">
+                <div>
+                    <h6 class="text-primary fw-bold text-uppercase">Campus Updates</h6>
+                    <h2 class="fw-800" style="font-weight: 800;">lowongan pekerjaan</h2>
+                </div>
+            </div>
+            <a href="{% url 'semua_lowongan' %}" class="btn btn-modern btn-outline-danger border-2">Lihat Semua Loker</a>
+        </div>
+        <div class="row g-4">
+            {% for info in lowongan %} <div class="col-lg-4">
+                <div class="card card-custom">
+                    </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="row g-4">
+        {% for info in lowongan %}
+        <div class="col-md-4">
+            <div class="card card-custom">
+                <div class="img-container">
+                    {% if info.gambar %}
+                        <img src="{{ info.gambar.url }}" alt="{{ info.judul }}">
+                    {% else %}
+                        <div class="w-100 h-100 bg-light d-flex align-items-center justify-content-center"><i class="bi bi-buildings fs-1 text-muted"></i></div>
+                    {% endif %}
+                </div>
+                <div class="card-body p-4 pt-0">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge-custom badge-loker">LOWONGAN</span>
+                        <small class="text-muted fw-bold">{{ info.tanggal_posting|date:"d M Y" }}</small>
+                    </div>
+                    <h5 class="fw-800 text-dark mb-3">{{ info.judul }}</h5>
+                    <p class="text-muted small mb-4">{{ info.isi_konten|truncatewords:12 }}</p>
+                    <a href="{{ info.link_eksternal }}" target="_blank" class="btn btn-modern btn-primary-grad w-100 py-3">Lamar Sekarang</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5"><p class="text-muted">Belum ada lowongan terbaru.</p></div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="container py-3 " id="berita">
+    <!-- <div class="row mb-5 align-items-end mt-4">
+        <div class="col-md-8 text-start">
+            <h6 class="text-primary fw-800 text-uppercase" style="letter-spacing: 2px;">Latest News</h6>
+            <h2 class="fw-800 display-6">Berita & Pengumuman</h2>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <a href="#" class="btn btn-modern btn-outline-primary border-2">Lihat Semua Berita</a>
+        </div>
+    </div> -->
+    <div class="container py-3 ">
+        <div class="row mb-5 align-items-end mt-4">
+            <!-- <div class="col-md-8 text-start">
+                <span class="section-tag">Latest News</span>
+                <h2 class="fw-800 display-6" style="font-weight: 800;">Berita & Pengumuman</h2>
+            </div> -->
+            <div class="d-flex justify-content-between align-items-end mb-5 mt-4">
+                <div>
+                    <h6 class="text-primary fw-bold text-uppercase">Campus Updates</h6>
+                    <h2 class="fw-800" style="font-weight: 800;">Berita & Pengumuman</h2>
+                </div>
+                <a href="{% url 'semua_informasi' %}" class="btn btn-modern btn-outline-primary border-2">Lihat Semua Berita</a>
+            </div>
+            <!-- <div class="col-md-4 text-md-end">
+                <a href="{% url 'semua_informasi' %}" class="btn btn-modern btn-outline-primary border-2">Lihat Semua Berita</a>
+            </div> -->
+        </div>
+        <div class="row g-4">
+            {% for info in informasi %} <div class="col-lg-4">
+                <div class="card card-custom">
+                    </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="row g-4">
+        
+        {% for info in informasi %}
+        <div class="col-lg-4">
+            <div class="card card-custom">
+                <div class="img-container">
+                    {% if info.gambar %}
+                        <img src="{{ info.gambar.url }}" alt="{{ info.judul }}">
+                    {% else %}
+                        <div class="w-100 h-100 bg-light d-flex align-items-center justify-content-center"><i class="bi bi-megaphone fs-1 text-muted"></i></div>
+                    {% endif %}
+                </div>
+                <div class="card-body p-4 pt-0">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge-custom badge-berita">BERITA</span>
+                        <small class="text-muted fw-bold">{{ info.tanggal_posting|date:"d M Y" }}</small>
+                    </div>
+                    <h5 class="fw-800 text-dark mb-3">{{ info.judul }}</h5>
+                    <p class="text-muted small mb-4">{{ info.isi_konten|truncatewords:15 }}</p>
+                    <a href="{{ info.link_eksternal }}" target="_blank" class="btn btn-modern btn-outline-primary border-2 w-100 py-3">Baca Selengkapnya</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5"><p class="text-muted">Belum ada berita terbaru.</p></div>
+        {% endfor %}
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div style="border-radius: 40px; overflow: hidden; border: 10px solid white; box-shadow: 0 30px 60px rgba(0,0,0,0.1);">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.5884948405355!2d112.6266227!3d-7.937972999999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd629e6b8f41bcf%3A0x8b409da605dc7bd9!2sINSTITUT%20ASIA!5e0!3m2!1sid!2sid!4v1768816933407!5m2!1sid!2sid" 
+            width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row gy-5">
+            <div class="col-lg-5">
+                <h3 class="mb-4" style="font-weight: 800;">ASIA<span class="text-primary">CAREER</span></h3>
+                <p class="mb-5 pe-lg-5">Mempersiapkan masa depan gemilang bagi mahasiswa dan alumni melalui jaringan profesional Institut Asia Malang.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 offset-lg-1">
+                <h6 class="text-white fw-bold mb-4">Navigasi</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#" class="text-decoration-none text-white-50">Layanan Karir</a></li>
+                    <li class="mb-2"><a href="{% url 'pendaftaran' %}" class="text-decoration-none text-white-50">Daftar Alumni</a></li>
+                    <li class="mb-2"><a href="#" class="text-decoration-none text-white-50">Tracer Study</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <h6 class="text-white fw-bold mb-4">Kontak</h6>
+                <p class="small mb-1 text-white-50">Jl. Soekarno Hatta No.24, Malang</p>
+                <p class="small text-white-50">Email: career@asia.ac.id</p>
+            </div>
+        </div>
+        <div class="pt-5 mt-5 border-top border-secondary text-center">
+            <p class="small">© 2026 Asia Career Portal. Crafted with 💙 by Student Asia Team.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

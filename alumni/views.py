@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
-from .models import Alumni
+from .models import Alumni, Informasi
 from django.contrib import messages
 from openpyxl import Workbook # Untuk Excel
 from reportlab.pdfgen import canvas # Untuk PDF
@@ -11,6 +11,7 @@ import os
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import inch
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 
 # 1. Halaman Pendaftaran
 def pendaftaran(request):
@@ -146,3 +147,63 @@ def hapus_alumni(request, id):
     alumni.delete()
     messages.success(request, f"Data alumni {nama} berhasil dihapus.")
     return redirect('admin_dashboard')
+
+# informasi
+def home(request):
+    # Perbaikan: Ganti 'order_id' menjadi 'order_by'
+    # Tambahkan [:3] di akhir untuk membatasi maksimal 3 data
+    lowongan_home = Informasi.objects.filter(kategori='loker').order_by('-tanggal_posting')[:3]
+    
+    # Ambil kategori berita/informasi (sesuaikan dengan kategori di database Anda)
+    # berita_home = Informasi.objects.filter(kategori='berita').order_by('-tanggal_posting')[:3]
+    informasi = Informasi.objects.exclude(kategori='berita').order_by('-tanggal_posting')[:3]
+    
+    context = {
+        'lowongan': lowongan_home,
+        # 'berita': berita_home,
+        'informasi': informasi
+    }
+    return render(request, 'home.html', context)
+
+def semua_lowongan(request):
+    query = request.GET.get('search')
+    if query:
+        lowongan_list = Informasi.objects.filter(kategori='loker', judul__icontains=query).order_by('-tanggal_posting')
+    else:
+        lowongan_list = Informasi.objects.filter(kategori='loker').order_by('-tanggal_posting')
+
+    # Tentukan berapa data per halaman (contoh: 5 data)
+    paginator = Paginator(lowongan_list, 5) 
+    page_number = request.GET.get('page')
+    lowongan = paginator.get_page(page_number)
+
+    return render(request, 'semua_lowongan.html', {'lowongan': lowongan, 'query': query})
+
+def semua_informasi(request):
+    query = request.GET.get('search')
+    kategori_filter = request.GET.get('kategori')
+    
+    # Ambil semua data informasi (kecuali kategori loker)
+    informasi_list = Informasi.objects.exclude(kategori='loker')
+    
+    # Filter Nama/Judul jika ada
+    if query:
+        informasi_list = informasi_list.filter(judul__icontains=query)
+    
+    # Filter Kategori jika dipilih
+    if kategori_filter:
+        informasi_list = informasi_list.filter(kategori=kategori_filter)
+        
+    informasi_list = informasi_list.order_by('-tanggal_posting')
+
+    # Pagination: Menampilkan 5 data per halaman
+    paginator = Paginator(informasi_list, 5)
+    page_number = request.GET.get('page')
+    informasi = paginator.get_page(page_number)
+    
+    context = {
+        'informasi': informasi,
+        'query': query,
+        'kategori_aktif': kategori_filter
+    }
+    return render(request, 'semua_informasi.html', context)

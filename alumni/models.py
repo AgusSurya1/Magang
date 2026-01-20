@@ -1,5 +1,22 @@
 from django.db import models
 
+class Informasi(models.Model):
+    KATEGORI_CHOICES = [
+        ('loker', 'Lowongan Kerja'),
+        ('kampus', 'Info Kampus'),
+        ('event', 'Event & Webinar'),
+        ('prestasi', 'Prestasi Alumni'),
+    ]
+    judul = models.CharField(max_length=200)
+    kategori = models.CharField(max_length=10, choices=KATEGORI_CHOICES, default='kampus')
+    isi_konten = models.TextField()
+    gambar = models.ImageField(upload_to='info_gambar/', null=True, blank=True)
+    link_eksternal = models.URLField(blank=True)
+    tanggal_posting = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.judul
+
 class Alumni(models.Model):
     nama_lengkap = models.CharField(max_length=255)
     email = models.EmailField(unique=True)
